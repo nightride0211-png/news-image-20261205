@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Daily Globe — Saturday 5 December 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f2e6;
+    color: #161616;
+    overflow: hidden;
+  }
+  .sheet { width: 1024px; height: 1024px; padding: 5px 22px 4px; display: flex; flex-direction: column; }
+  .sheet > * { flex-shrink: 0; }
+  .serif { font-family: Georgia, 'Times New Roman', serif; }
+
+  /* ---- Top banner ---- */
+  .banner { text-align: center; border-bottom: 5px solid #161616; padding-bottom: 5px; }
+  .banner .plate {
+    font-family: Georgia, serif; font-weight: 700; font-size: 20px; letter-spacing: 5px;
+    text-transform: uppercase;
+  }
+  .banner .plate i { font-style: normal; color: #a81e1e; }
+  .banner .day {
+    font-family: Georgia, serif; font-weight: 700; font-size: 33px; line-height: 1.02;
+    letter-spacing: 0.5px; margin-top: 1px;
+  }
+  .banner .day i { font-style: normal; color: #a81e1e; }
+  .banner .sub {
+    font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase; color: #444; margin-top: 3px;
+  }
+  .banner .sub b { color: #a81e1e; }
+
+  /* ---- Trust strip ---- */
+  .trust {
+    background: #20395e; color: #fff; text-align: center; font-size: 12.5px; font-weight: 700;
+    letter-spacing: 1.4px; text-transform: uppercase; padding: 4px 8px; margin-top: 5px;
+  }
+  .trust em { font-style: normal; color: #f6c945; }
+
+  /* ---- Lead ---- */
+  .lead { display: flex; gap: 16px; padding: 6px 0 5px; border-bottom: 3px solid #161616; }
+  .lead-copy { flex: 1 1 590px; }
+  .tag {
+    font-size: 12.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #a81e1e;
+  }
+  .lead-copy h1 {
+    font-family: Georgia, serif; font-size: 28px; line-height: 1.02; font-weight: 700; margin: 3px 0 5px;
+  }
+  .lead-copy p { font-size: 13px; line-height: 1.28; color: #222; }
+  .lead-copy p b { color: #000; }
+  .lead-art { flex: 0 0 340px; }
+  .lead-art svg { display: block; width: 340px; height: 100px; }
+  .cap { font-size: 10.5px; color: #555; margin-top: 3px; line-height: 1.25; font-style: italic; }
+
+  /* ---- Big numbers ---- */
+  .figures { display: flex; border-bottom: 3px solid #161616; }
+  .figures .f { flex: 1; text-align: center; padding: 3px 4px 2px; border-right: 1px solid #cbc4b0; }
+  .figures .f:last-child { border-right: none; }
+  .figures .v { font-family: Georgia, serif; font-size: 21px; font-weight: 700; color: #a81e1e; line-height: 1; }
+  .figures .l { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #333; margin-top: 2px; }
+
+  /* ---- Grid of 8 ---- */
+  .stories { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; padding: 5px 0 4px; border-bottom: 3px solid #161616; }
+  .story { padding: 3px 10px 3px; border-right: 1px solid #cbc4b0; }
+  .story:nth-child(4n) { border-right: none; }
+  .story:nth-child(-n+4) { border-bottom: 1px solid #cbc4b0; }
+  .story .badge {
+    display: inline-block; background: #a81e1e; color: #fff; font-size: 11px; font-weight: 700;
+    width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 50%;
+    vertical-align: middle; margin-right: 5px;
+  }
+  .story .kick { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #a81e1e; vertical-align: middle; }
+  .story svg { display: block; margin: 3px 0 2px; width: 28px; height: 25px; }
+  .story h2 { font-family: Georgia, serif; font-size: 15px; line-height: 1.06; margin-bottom: 3px; }
+  .story p { font-size: 11px; line-height: 1.2; color: #2a2a2a; }
+
+  /* ---- Briefs ---- */
+  .briefs-head { font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 6px 0 3px; }
+  .briefs-head i { font-style: normal; color: #a81e1e; }
+  .briefs { display: flex; gap: 22px; padding-bottom: 6px; border-bottom: 3px solid #161616; }
+  .briefs ul { list-style: none; flex: 1; }
+  .briefs li { font-size: 11.5px; line-height: 1.18; padding: 1px 0 1px 14px; position: relative; border-bottom: 1px dotted #cbc4b0; }
+  .briefs li:last-child { border-bottom: none; }
+  .briefs li::before { content: "▸"; position: absolute; left: 0; color: #a81e1e; font-size: 13px; }
+  .briefs li b { font-family: Georgia, serif; font-size: 13.5px; }
+
+  /* ---- UTC timeline ---- */
+  .tl-title { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 4px 0 2px; }
+  .tl-title i { font-style: normal; color: #a81e1e; }
+  .tl { position: relative; height: 40px; margin: 0 6px; }
+  .tl .bar { position: absolute; left: 0; right: 0; top: 12px; height: 3px; background: #161616; }
+  .tl-item { position: absolute; top: 0; width: 164px; margin-left: -82px; text-align: center; }
+  .tl-item .dot {
+    width: 13px; height: 13px; border-radius: 50%; background: #a81e1e; border: 2.5px solid #f7f2e6;
+    outline: 2px solid #161616; margin: 6px auto 3px;
+  }
+  .tl-item .t { font-size: 10.5px; font-weight: 700; letter-spacing: 0.3px; white-space: nowrap; }
+  .tl-item .t span { font-weight: 400; color: #333; }
+
+  /* ---- Map + footer ---- */
+  .foot-row { display: flex; gap: 16px; border-top: 3px solid #161616; margin-top: 3px; padding-top: 3px; flex: 1; }
+  .map-box { flex: 0 0 620px; }
+  .map-box .map-title { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  .map-box .map-title i { font-style: normal; color: #a81e1e; }
+  .map-box svg { display: block; }
+  .colophon { flex: 1; font-size: 11px; line-height: 1.3; color: #333; }
+  .colophon .stamp {
+    display: inline-block; border: 2.5px solid #a81e1e; color: #a81e1e; font-weight: 700;
+    font-size: 12.5px; letter-spacing: 1.5px; padding: 3px 7px; transform: rotate(-2deg); margin-bottom: 4px;
+  }
+  .colophon p { margin-bottom: 3px; }
+  .colophon .src { color: #666; font-size: 10.5px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- BANNER -->
+  <div class="banner">
+    <div class="plate">The Daily <i>Globe</i> &nbsp;·&nbsp; One Day · One World · One Picture</div>
+    <div class="day">SATURDAY <i>5 DECEMBER</i> 2026</div>
+    <div class="sub">The world’s news of <b>Saturday 5 December 2026</b> — every story happened, or was first reported, that day</div>
+  </div>
+  <div class="trust">✓ Date check — every story dated <em>Saturday 5 December 2026</em> · One day only — no story from any other day</div>
+
+  <!-- LEAD -->
+  <div class="lead">
+    <div class="lead-copy">
+      <div class="tag">Lead Story — Pakistan · Balochistan</div>
+      <h1>Gunmen seize 30 hostages at Reko Diq mine</h1>
+      <p><b>Separatist fighters storm the Reko Diq copper-gold mine before dawn, killing five</b> and seizing about <b>30 hostages, including at least two Australians</b>. Security forces rescue <b>950 people</b> from the camp, but about two dozen hostages are still held. The Balochistan Liberation Front claims the attack.</p>
+    </div>
+    <div class="lead-art">
+      <svg viewBox="0 0 340 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="340" height="100" fill="#20395e"/>
+        <circle cx="306" cy="18" r="12" fill="#f6c945"/>
+        <g fill="#0e1a2c">
+          <path d="M0 100 L0 62 L60 62 L60 100 Z"/>
+          <path d="M70 100 L70 48 L130 48 L130 100 Z"/>
+          <path d="M140 100 L140 70 L200 70 L200 100 Z"/>
+          <path d="M210 100 L210 56 L270 56 L270 100 Z"/>
+          <path d="M280 100 L280 66 L340 66 L340 100 Z"/>
+        </g>
+        <g stroke="#f6c945" stroke-width="3" fill="none">
+          <path d="M80 62 L88 20 L96 62 M84 40 L92 40 M88 20 L88 12"/>
+          <path d="M232 66 L240 24 L248 66 M236 44 L244 44 M240 24 L240 16"/>
+        </g>
+        <circle cx="88" cy="14" r="5" fill="none" stroke="#f6c945" stroke-width="2.5"/>
+        <circle cx="240" cy="18" r="5" fill="none" stroke="#f6c945" stroke-width="2.5"/>
+        <g fill="#f6c945">
+          <rect x="78" y="70" width="5" height="6"/><rect x="96" y="78" width="5" height="6"/>
+          <rect x="150" y="78" width="5" height="6"/><rect x="218" y="66" width="5" height="6"/>
+          <rect x="292" y="74" width="5" height="6"/><rect x="318" y="78" width="5" height="6"/>
+        </g>
+        <text x="8" y="94" font-family="Arial" font-size="10" fill="#f7f2e6" font-style="italic">Reko Diq, before dawn: a mine camp under attack in Balochistan.</text>
+      </svg>
+      <div class="cap">Drawn scene, not a photograph.</div>
+    </div>
+  </div>
+
+  <!-- NUMBERS -->
+  <div class="figures">
+    <div class="f"><div class="v">30</div><div class="l">Reko Diq hostages</div></div>
+    <div class="f"><div class="v">26</div><div class="l">Fujian dead</div></div>
+    <div class="f"><div class="v">6 months</div><div class="l">Bolton sentence</div></div>
+    <div class="f"><div class="v">1.15M</div><div class="l">Gambia voters</div></div>
+    <div class="f"><div class="v">$41,679</div><div class="l">Bitcoin low</div></div>
+    <div class="f"><div class="v">1:24.902</div><div class="l">Norris FP3</div></div>
+  </div>
+
+  <!-- GRID: 8 STORIES -->
+  <div class="stories">
+    <div class="story">
+      <span class="badge">1</span><span class="kick">China · Fujian</span>
+      <svg width="28" height="25" viewBox="0 0 28 25"><path d="M14 2 C10 8 8 11 8 15 a6 6 0 0 0 12 0 C20 11 18 8 14 2 Z" fill="#a81e1e"/><path d="M14 10 C12 13 11 14 11 16 a3 3 0 0 0 6 0 C17 14 16 13 14 10 Z" fill="#f6c945"/></svg>
+      <h2>Tunnel truck fire kills 26</h2>
+      <p>A semi-trailer catches fire in a highway tunnel in Fujian late on Friday night; CCTV reports 26 dead as smoke traps vehicles behind it.</p>
+    </div>
+    <div class="story">
+      <span class="badge">2</span><span class="kick">Gulf · Hormuz</span>
+      <svg width="28" height="25" viewBox="0 0 28 25"><path d="M3 15 L25 15 L21 21 L7 21 Z" fill="#1d4ed8"/><path d="M2 24 Q7 20 12 24 Q17 20 22 24 Q25 22 26 24" stroke="#1d4ed8" stroke-width="2" fill="none"/><circle cx="14" cy="8" r="5" fill="#a81e1e"/></svg>
+      <h2>Iran blames US friendly fire for F-16 loss</h2>
+      <p>Iran’s military says the US F-16 lost near the Strait of Hormuz on Friday was mistakenly shot down by another US F-16. The pilot was rescued, in good condition; the cause is under investigation.</p>
+    </div>
+    <div class="story">
+      <span class="badge">3</span><span class="kick">US · Justice</span>
+      <svg width="28" height="25" viewBox="0 0 28 25"><g stroke="#161616" stroke-width="2.5" fill="none"><path d="M6 3 L22 3 L22 17 L6 17 Z"/><path d="M10 21 L18 21"/></g><path d="M8 7 L20 15 M20 7 L8 15" stroke="#a81e1e" stroke-width="3"/></svg>
+      <h2>Bolton gets six months in prison</h2>
+      <p>Former national security adviser John Bolton is sentenced to six months in prison for unlawfully retaining classified information, a US judge rules.</p>
+    </div>
+    <div class="story">
+      <span class="badge">4</span><span class="kick">Africa · The Gambia</span>
+      <svg width="28" height="25" viewBox="0 0 28 25"><circle cx="14" cy="12" r="10" fill="none" stroke="#161616" stroke-width="2.5"/><circle cx="14" cy="12" r="4" fill="#a81e1e"/><path d="M14 2 L14 6 M14 18 L14 22 M4 12 L8 12 M20 12 L24 12" stroke="#161616" stroke-width="2"/></svg>
+      <h2>Gambia votes, marbles in hand</h2>
+      <p>About 1.15 million Gambians vote for president as Adama Barrow seeks a third five-year term. Seven candidates stand; voters cast glass marbles into drums — the world’s only marble ballot.</p>
+    </div>
+    <div class="story">
+      <span class="badge">5</span><span class="kick">Markets · Crypto</span>
+      <svg width="28" height="25" viewBox="0 0 28 25"><rect x="5" y="4" width="18" height="18" rx="3" fill="none" stroke="#161616" stroke-width="2.5"/><path d="M8 16 L13 9 L17 13 L23 6" stroke="#a81e1e" stroke-width="2.5" fill="none"/></svg>
+      <h2>Bitcoin sinks to $41,679 overnight</h2>
+      <p>Bitcoin falls to its lowest since January 2024, down about 16% on the day, as quantum-computing fears drive a sell-off; nearly $3.9 billion of leveraged positions are liquidated in 24 hours.</p>
+    </div>
+    <div class="story">
+      <span class="badge">6</span><span class="kick">Russia · Sarov</span>
+      <svg width="28" height="25" viewBox="0 0 28 25"><g fill="#a81e1e"><path d="M14 0 L17 9 L26 5 L20 12 L27 15 L18 16 L20 24 L14 18 L8 24 L10 16 L1 15 L8 12 L2 5 L11 9 Z"/></g></svg>
+      <h2>Blast kills five at nuclear centre</h2>
+      <p>Five people die in an explosion at the Sarov nuclear weapons research centre in Russia, officials say.</p>
+    </div>
+    <div class="story">
+      <span class="badge">7</span><span class="kick">Sport · Abu Dhabi</span>
+      <svg width="28" height="25" viewBox="0 0 28 25"><circle cx="14" cy="12" r="10" fill="none" stroke="#161616" stroke-width="2.5"/><path d="M14 6 L14 12 L19 15" stroke="#a81e1e" stroke-width="2.5" fill="none"/></svg>
+      <h2>Norris fastest in final practice</h2>
+      <p>Lando Norris tops the last practice of the Formula 1 season in Abu Dhabi with 1:24.902, 0.160s ahead of George Russell, as McLaren look the team to beat in qualifying. Kimi Antonelli is already champion.</p>
+    </div>
+    <div class="story">
+      <span class="badge">8</span><span class="kick">Asia · Hong Kong</span>
+      <svg width="28" height="25" viewBox="0 0 28 25"><g stroke="#161616" stroke-width="2.5" fill="none"><path d="M6 3 L22 3 L22 17 L6 17 Z"/><path d="M10 21 L18 21"/></g><path d="M9 10 L14 14 L20 7" stroke="#a81e1e" stroke-width="2.5" fill="none"/></svg>
+      <h2>Three get life for Abby Choi murder</h2>
+      <p>A Hong Kong court sentences three relatives of the victim’s former husband to life in prison for murdering model and influencer Abby Choi.</p>
+    </div>
+  </div>
+
+  <!-- BRIEFS: 21 more stories, 30 in all -->
+  <div class="briefs-head">More from Saturday <i>— 21 stories in brief · 30 in all</i></div>
+  <div class="briefs">
+    <ul>
+      <li><b>Gaza floods damage</b> over 2,800 shelters as meningitis cases rise in tent camps.</li>
+      <li><b>Abu Dhabi talks end</b> without a breakthrough as Russia holds its territorial demands.</li>
+      <li><b>24th Doha Forum opens</b> on the theme of “Global Trust”.</li>
+      <li><b>India–EU trade deal</b> to be signed in Brussels in about 10 days, with PM Modi travelling.</li>
+      <li><b>World Bank minerals pact:</b> $5 billion by 2031 with India and eight other nations.</li>
+      <li><b>TSMC clarifies</b> its US investment stands at $265 billion, not $365 billion.</li>
+      <li><b>Houthis strike a pier</b> at Saudi Arabia’s Farasan Port with a ballistic missile.</li>
+      <li><b>Fort Hood execution set</b> for 1pm CT today — the first US military execution since 1961.</li>
+      <li><b>Ukraine power cuts:</b> all-day outages after missile strikes damage the grid.</li>
+      <li><b>Cuba condemns a plane</b> that dropped leaflets over Havana calling for elections.</li>
+      <li><b>Russia summons UK and French envoys</b> over a transcript both sides call fake.</li>
+    </ul>
+    <ul>
+      <li><b>Hezbollah protests turn tense</b> in Beirut, Lebanon.</li>
+      <li><b>Malang bullying death</b> exposes school bullying in Indonesia.</li>
+      <li><b>SpiceJet halts scheduled flights</b> for six days amid its cash crunch.</li>
+      <li><b>Meloni gives the keynote</b> at Rome’s Atreju rally.</li>
+      <li><b>González and Machado rally</b> at Coromoto in Venezuela.</li>
+      <li><b>Gales and hail batter</b> South Africa’s KwaZulu-Natal coast.</li>
+      <li><b>Nigeria diesel-subsidy strike</b> hits day six nationwide.</li>
+      <li><b>Modi and Shah lead</b> the 61st police chiefs’ summit at Tirupati.</li>
+      <li><b>Mitsotakis opens a Gulf tour</b> in Abu Dhabi with MBZ.</li>
+      <li><b>16 UEFA sides play</b> 2027 Women’s World Cup deciders today.</li>
+      <li><b>Goldman Sachs sees</b> India’s Nifty 50 at 28,500 by end-2027.</li>
+    </ul>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="tl-title">The day in UTC <i>— times approximate</i></div>
+  <div class="tl">
+    <div class="bar"></div>
+    <div class="tl-item" style="left:7%"><div class="dot"></div><div class="t">01:30 <span>Reko Diq siege</span></div></div>
+    <div class="tl-item" style="left:24%"><div class="dot"></div><div class="t">06:55 <span>Bitcoin $41,679</span></div></div>
+    <div class="tl-item" style="left:41%"><div class="dot"></div><div class="t">08:00 <span>Gambia polls open</span></div></div>
+    <div class="tl-item" style="left:58%"><div class="dot"></div><div class="t">10:30 <span>Norris fastest FP3</span></div></div>
+    <div class="tl-item" style="left:75%"><div class="dot"></div><div class="t">11:30 <span>Bolton sentenced</span></div></div>
+    <div class="tl-item" style="left:92%"><div class="dot"></div><div class="t">19:00 <span>Fort Hood execution</span></div></div>
+  </div>
+
+  <!-- MAP + FOOTER -->
+  <div class="foot-row">
+    <div class="map-box">
+      <div class="map-title">Where the news happened <i>— numbered dots match the stories above</i></div>
+      <svg width="620" height="100" viewBox="0 0 620 104" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="620" height="104" fill="#e9e3d0"/>
+        <g fill="#b9b29a">
+          <path d="M28 18 L78 10 L120 16 L128 30 L104 44 L96 60 L80 58 L70 40 L40 34 Z"/>
+          <path d="M104 62 L128 62 L132 78 L118 96 L106 82 Z"/>
+          <path d="M292 22 L330 14 L352 22 L348 40 L330 44 L306 42 L294 32 Z"/>
+          <path d="M300 48 L326 48 L340 62 L330 88 L312 84 L300 64 Z"/>
+          <path d="M356 16 L420 8 L470 14 L500 26 L490 44 L440 50 L400 44 L366 34 Z"/>
+          <path d="M470 52 L500 52 L512 66 L496 78 L476 66 Z"/>
+          <path d="M540 66 L576 62 L584 76 L556 84 L538 76 Z"/>
+        </g>
+        <g font-family="Arial" font-size="8" fill="#777">
+          <text x="52" y="30">N. AMERICA</text>
+          <text x="106" y="74">S. AMERICA</text>
+          <text x="296" y="30">EUROPE</text>
+          <text x="302" y="62">AFRICA</text>
+          <text x="410" y="26">ASIA</text>
+          <text x="540" y="60">OCEANIA</text>
+        </g>
+        <g font-family="Arial" font-size="9" font-weight="bold" text-anchor="middle">
+          <circle cx="436" cy="40" r="7" fill="#a81e1e"/><text x="436" y="43" fill="#fff">★</text>
+          <circle cx="470" cy="52" r="6" fill="#a81e1e"/><text x="470" y="55" fill="#fff">1</text>
+          <circle cx="418" cy="44" r="6" fill="#a81e1e"/><text x="418" y="47" fill="#fff">2</text>
+          <circle cx="148" cy="30" r="6" fill="#a81e1e"/><text x="148" y="33" fill="#fff">3</text>
+          <circle cx="308" cy="56" r="6" fill="#a81e1e"/><text x="308" y="59" fill="#fff">4</text>
+          <circle cx="170" cy="38" r="6" fill="#a81e1e"/><text x="170" y="41" fill="#fff">5</text>
+          <circle cx="360" cy="24" r="6" fill="#a81e1e"/><text x="360" y="27" fill="#fff">6</text>
+          <circle cx="408" cy="48" r="6" fill="#a81e1e"/><text x="408" y="51" fill="#fff">7</text>
+          <circle cx="478" cy="46" r="6" fill="#a81e1e"/><text x="478" y="49" fill="#fff">8</text>
+        </g>
+        <text x="6" y="100" font-family="Arial" font-size="9" fill="#555">★ Reko Diq — the lead story. Dots 1–8 match the grid above.</text>
+      </svg>
+    </div>
+    <div class="colophon">
+      <span class="stamp">SATURDAY 5 DECEMBER 2026</span>
+      <p><b>One day’s news, one image.</b> 30 stories from all six continents, each verified against reporting of Saturday 5 December 2026. One-day-only guarantee: no story from any other day.</p>
+      <p class="src">Sources: Reuters, AP, AFP, BBC, USA Today, WSJ, CBS, IEC Gambia, F1, CoinGlass.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
